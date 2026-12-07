@@ -14,7 +14,7 @@ services:
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/employee_creator_backend
       SPRING_DATASOURCE_USERNAME: root
-      SPRING_DATASOURCE_PASSWORD: Powerade123!
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in your environment or .env file}
     volumes:
       - .employee-creator-backend/src:/app/src
       - .employee-creator-backend/pom.xml:/app/pom.xml
@@ -32,8 +32,7 @@ services:
     image: mysql:latest
     environment:
       MYSQL_DATABASE: employee_creator_backend
-      MYSQL_PASSWORD: Powerade123!
-      MYSQL_ROOT_PASSWORD: Powerade123!
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in your environment or .env file}
     ports:
       - "3308:3306"
     volumes:
