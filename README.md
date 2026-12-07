@@ -20,15 +20,16 @@ This project involved creating a Full-Stack employee creator application using S
 
        CREATE DATABASE employee_creator_backend
        
-2. Set up the API in Spring in production/src/main/resources/application.properties
+2. Set the datasource environment variables before running the Spring API. For example, in PowerShell:
 
-       spring.datasource.url=jdbc:mysql://localhost:3306/employee_creator_backend
-       spring.datasource.username=root
-       spring.datasource.password=<YOUR_ROOT_PASSWORD>
-       spring.jpa.hibernate.ddl-auto=update
-       spring.jpa.generate-ddl=true
+       $env:SPRING_DATASOURCE_USERNAME = "root"
+       $env:SPRING_DATASOURCE_PASSWORD = "<YOUR_MYSQL_PASSWORD>"
+
+   For Docker Compose, create a root `.env` file containing `MYSQL_ROOT_PASSWORD=<YOUR_MYSQL_PASSWORD>` before starting the services. The `.env` file is ignored by Git.
+
+3. Configure the GitHub Actions repository secret `MYSQL_ROOT_PASSWORD` for backend CI.
        
-3. Run the Spring API using an IDE of your choice
+4. Run the Spring API using an IDE of your choice
 
 #### Frontend
 
